@@ -1,0 +1,23 @@
+name: Build GoreMod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - name: Get BoneLib
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://thunderstore.io/package/download/bonelib/BoneLib/3.2.2/" -OutFile b.zip
+          Expand-Archive b.zip b
+          New-Item -ItemType Directory lib | Out-Null
+          Copy-Item (Get-ChildItem b -Recurse -Filter BoneLib.dll | Select-Object -First 1).FullName lib
+      - run: dotnet build GoreMod.csproj -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoreMod
+          path: bin/Release/net6.0/GoreMod.dll
+          if-no-files-found: error
