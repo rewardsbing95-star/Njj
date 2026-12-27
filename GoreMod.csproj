@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LavaGang.MelonLoader" Version="0.6.6" />
+    <PackageReference Include="Bonelab.GameLibs.Steam" Version="6.0.0" />
+    <Reference Include="BoneLib" HintPath="lib/BoneLib.dll" Private="false" />
+  </ItemGroup>
+</Project>
